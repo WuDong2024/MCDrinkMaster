@@ -1,0 +1,217 @@
+# ===== 全局设置 =====
+global-settings:
+  cooldown-enabled: true
+  default-cooldown: 10 # 秒
+  drink-sound: ENTITY_GENERIC_DRINK
+  particle-enabled: true
+  default-particle: HEART
+  default-particle-count: 5
+  permission-required: true
+  consume-animation: true # 是否显示饮用动画
+  prevent-throw: false # 是否防止玩家丢弃饮料
+  world-blacklist: # 禁止使用饮料的世界
+    - "world_nether"
+    - "world_the_end"
+
+# ===== 自定义饮料配置 =====
+drinks:
+  lemon_tea:
+    # 基础属性
+    name: "&e柠檬茶"
+    material: HONEY_BOTTLE
+    custom-model-data: 1001
+    max-stack: 16
+    unbreakable: false
+
+    # 描述和提示
+    lore:
+      - "&7清爽解渴"
+      - "&a效果: 速度提升"
+    drink-message: "&a你喝下了柠檬茶，感觉充满活力！"
+
+    # 视觉效果
+    color: "#FFD700" # 金色
+    glow: false
+    particle: VILLAGER_HAPPY
+    particle-count: 8
+    particle-offset: 0.5
+
+    # 效果系统
+    effects:
+      - type: SPEED
+        duration: 60
+        amplifier: 1
+        chance: 100 # 效果触发几率(%)
+      - type: REGENERATION
+        duration: 5
+        amplifier: 0
+        chance: 30
+    food:
+      level: 4
+      saturation: 0.6
+      saturation-chance: 100
+
+    # 使用限制
+    cooldown: 15 # 秒
+    permission: drinkmaster.drink.lemon_tea
+    world-whitelist: [] # 空列表表示所有世界可用
+    require-empty-hand: false
+    cooldown-bypass-permission: drinkmaster.cooldown.bypass
+
+    # 音效
+    sounds:
+      drink:
+        sound: ENTITY_GENERIC_DRINK
+        volume: 1.0
+        pitch: 1.2
+      finish:
+        sound: ENTITY_PLAYER_BURP
+        volume: 1.0
+        pitch: 1.0
+
+    # 酿造配方
+    recipe:
+      type: shapeless
+      ingredients:
+        - HONEY_BOTTLE
+        - SUGAR
+      shape: []
+      experience: 1
+      cooking-time: 0
+
+  energy_drink:
+    # 基础属性
+    name: "&c功能饮料"
+    material: POTION
+    custom-model-data: 1002
+    max-stack: 1 # 限制只能携带一个
+    unbreakable: true
+
+    # 描述和提示
+    lore:
+      - "&7提神醒脑！"
+      - "&c效果: 跳跃提升和速度"
+    drink-message: "&c你感到能量爆发！"
+
+    # 视觉效果
+    color: "#FF4500" # 橙红色
+    glow: true
+    particle: ELECTRIC_SPARK
+    particle-count: 15
+    particle-offset: 0.7
+
+    # 效果系统
+    effects:
+      - type: JUMP
+        duration: 45
+        amplifier: 2
+        chance: 100
+      - type: SPEED
+        duration: 30
+        amplifier: 1
+        chance: 100
+      - type: NAUSEA
+        duration: 10
+        amplifier: 0
+        chance: 20
+    food:
+      level: 2
+      saturation: 0.3
+      saturation-chance: 100
+
+    # 使用限制
+    cooldown: 30
+    permission: drinkmaster.drink.energy_drink
+    world-whitelist:
+      - "world"
+    require-empty-hand: true
+    cooldown-bypass-permission: drinkmaster.cooldown.bypass
+
+    # 音效
+    sounds:
+      drink:
+        sound: BLOCK_BEACON_ACTIVATE
+        volume: 0.8
+        pitch: 0.5
+      finish:
+        sound: ENTITY_ENDER_DRAGON_GROWL
+        volume: 0.5
+        pitch: 1.5
+
+    # 酿造配方
+    recipe:
+      type: shaped
+      ingredients:
+        R: REDSTONE
+        W: POTION
+        G: GLOWSTONE_DUST
+      shape:
+        - " R "
+        - " W "
+        - " G "
+      experience: 5
+      cooking-time: 0
+
+  coconut_water:
+    # 基础属性
+    name: "&f椰子水"
+    material: POTION
+    custom-model-data: 1003
+    max-stack: 64
+    unbreakable: false
+
+    # 描述和提示
+    lore:
+      - "&7天然饮品"
+      - "&b效果: 水下呼吸"
+    drink-message: "&b你喝下了清凉的椰子水"
+
+    # 视觉效果
+    color: "#F5F5DC" # 米色
+    glow: false
+    particle: BUBBLE
+    particle-count: 20
+    particle-offset: 0.3
+
+    # 效果系统
+    effects:
+      - type: WATER_BREATHING
+        duration: 120
+        amplifier: 0
+        chance: 100
+      - type: DOLPHINS_GRACE
+        duration: 60
+        amplifier: 0
+        chance: 50
+    food:
+      level: 3
+      saturation: 0.5
+      saturation-chance: 100
+
+    # 使用限制
+    cooldown: 5
+    permission: drinkmaster.drink.coconut_water
+    world-whitelist: []
+    require-empty-hand: false
+    cooldown-bypass-permission: drinkmaster.cooldown.bypass
+
+    # 音效
+    sounds:
+      drink:
+        sound: ENTITY_FISH_SWIM
+        volume: 1.0
+        pitch: 1.0
+      finish:
+        sound: ENTITY_PLAYER_SPLASH
+        volume: 0.7
+        pitch: 1.0
+
+    # 酿造配方
+    recipe:
+      type: shapeless
+      ingredients:
+        - POTION
+        - DRIED_KELP
+      shape: []
+      experience: 2
+      cooking-time: 0

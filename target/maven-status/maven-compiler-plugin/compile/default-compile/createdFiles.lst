@@ -1,0 +1,8 @@
+com\example\drinkplugin\DrinkCommand.class
+com\example\drinkplugin\DrinkManager.class
+com\example\drinkplugin\DrinkPlugin.class
+com\example\drinkplugin\RecipeManager.class
+com\example\drinkplugin\CustomDrink.class
+com\example\drinkplugin\DrinkManager$DrinkRecipe.class
+com\example\drinkplugin\DrinkListener.class
+com\example\drinkplugin\DrinkManager$DrinkEffect.class

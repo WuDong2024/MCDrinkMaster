@@ -1,0 +1,34 @@
+name: DrinkMaster
+version: 1.0.0
+main: com.example.drinkplugin.DrinkPlugin
+api-version: 1.21
+authors: [wudongawa]
+description: 添加自定义饮料系统
+
+commands:
+  givedrink:
+    description: 给予玩家自定义饮品
+    usage: /givedrink <玩家> <饮料ID> [数量]
+    permission: drinkmaster.give
+  listdrinks:
+    description: 列出所有可用饮料
+    usage: /listdrinks
+    permission: drinkmaster.use
+  reloaddrinks:
+    description: 重载饮料配置
+    usage: /reloaddrinks
+    permission: drinkmaster.admin
+
+permissions:
+  drinkmaster.give:
+    description: 允许给予饮料
+    default: op
+  drinkmaster.use:
+    description: 允许使用饮料系统
+    default: true
+  drinkmaster.admin:
+    description: 允许管理饮料插件
+    default: op
+  drinkmaster.drink.<drink_id>:
+    description: 允许使用特定饮料
+    default: true
